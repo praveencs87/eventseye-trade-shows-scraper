@@ -1,0 +1,33 @@
+{
+    "title": "EventsEye Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of EventsEye search/category URLs (e.g. https://www.eventseye.com/fairs/c1_trade-shows_information-technology.html).",
+            "editor": "requestListSources",
+            "default": [{"url": "https://www.eventseye.com/fairs/c1_trade-shows_information-technology.html"}],
+            "prefill": [{"url": "https://www.eventseye.com/fairs/c1_trade-shows_information-technology.html"}]
+        },
+        "maxItems": {
+            "title": "Max Items",
+            "type": "integer",
+            "description": "Maximum number of trade shows to extract",
+            "editor": "number",
+            "minimum": 1,
+            "default": 100,
+            "prefill": 100
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings.",
+            "editor": "proxy",
+            "default": { "useApifyProxy": true },
+            "prefill": { "useApifyProxy": true }
+        }
+    },
+    "required": ["startUrls"]
+}

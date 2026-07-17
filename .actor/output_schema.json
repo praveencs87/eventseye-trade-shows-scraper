@@ -1,0 +1,14 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "EventsEye Scraper Output",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "dataset": {
+            "title": "Extracted Trade Shows",
+            "type": "string",
+            "description": "Dataset containing scraped trade shows",
+            "template": "default"
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "actorSpecification": 1,
+    "name": "eventseye-trade-shows-scraper",
+    "title": "EventsEye Trade Shows Scraper",
+    "description": "Scrape EventsEye.com to extract global trade show details, dates, venues, and organizers.",
+    "version": "1.0",
+    "isPublic": true,
+    "seoTitle": "EventsEye Scraper: Extract Global Trade Shows & Exhibitions",
+    "seoDescription": "Scrape EventsEye to build datasets of upcoming B2B trade shows, exhibitions, and conferences for marketing and logistics planning.",
+    "categories": ["BUSINESS", "DATA_EXTRACTION", "LEAD_GENERATION", "EVENTS"],
+    "defaultRunOptions": {
+        "build": "latest",
+        "timeoutSecs": 3600,
+        "memoryMbytes": 4096
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 1024,
+    "maxMemoryMbytes": 8192,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "trade-show-extracted",
+            "pricePerEvent": 0.004,
+            "description": "Charged per trade show extracted"
+        }
+    ],
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Extracted Trade Shows",
+            "views": {
+                "overview": {
+                    "title": "Overview",
+                    "transformation": {
+                        "fields": ["name", "date", "venue", "city", "url"]
+                    }
+                }
+            }
+        }
+    }
+}
